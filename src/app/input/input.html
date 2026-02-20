@@ -1,0 +1,30 @@
+<div class="field">
+    <label class="label">{{ label }}</label>
+    <div class="control">
+        <input 
+            class="input"
+            [formControl]="control"
+            [ngClass]="{ 'is-danger': showErrors() }" 
+        />
+    </div>
+    <ng-container>
+        @if (control.dirty && control.touched && control.errors) {
+            @if (control.errors['required']) {
+                <div>Value is required</div>
+            }
+            @if (control.errors['minlength']) {
+                <div>Value is too short</div>
+                <div>Actual length: {{ control.errors['minlength'].actualLength }}</div>
+                <div>Required length: {{ control.errors['minlength'].requiredLength }}</div>
+            }
+            @if (control.errors['maxlength']) {
+                <div>Value is too long</div>
+                <div>Actual length: {{ control.errors['maxlength'].actualLength }}</div>
+                <div>Required length: {{ control.errors['maxlength'].requiredLength }}</div>
+            }
+            @if (control.errors['pattern']) {
+                <div>Invalid format</div>
+            }
+        }
+    </ng-container>
+</div>
